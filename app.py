@@ -9,6 +9,28 @@ def main():
     if choice == "Home":
         st.subheader("Forms Tutorial")
 
+        # Salary calculator
+        # Combine forms + columns 
+        with st.form(key='salary_form'):
+            col1, col2, col3 = st.columns([3,2,1])
+            # col1, col2, col3 = st.beta_columns([3,2,1])
+
+            with col1:
+                amount = st.number_input("Hourly Rate in $")
+            with col2:
+                hour_per_week = st.number_input("Hours Per Week",1,120)
+            with col3:
+                st.text("Salary")
+                submit_salary = st.form_submit_button(label='Calculate')
+
+        if submit_salary:
+            with st.expander("Results"):
+                daily = [amount * 8]
+                weekly = [amount * hour_per_week]
+                df = pd.DataFrame({'hourly': amount, 'daily': daily, 'weekly': weekly})
+                st.dataframe(df.T)
+            
+
         #  Method 1: Contexxt manager approach (with)
         with st.form(key='form1'):
             firstname = st.text_input("Firstname")
