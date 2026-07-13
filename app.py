@@ -23,6 +23,16 @@ def main():
             st.success("Hello {} you have successfully submitted the form".format(firstname))
 
             
+        # Method 2: 
+        form2 = st.form(key='form2')
+        username = form2.text_input("Username")
+        jobtype = form2.selectbox("Job", ["Dev", "Data Scientist", "Doctor"])
+        
+
+        submit_button2 = form2.form_submit_button("Login")
+
+        if submit_button2:
+            st.write(username.upper())
 
     else:
         st.subheader("About")
